@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Creative Content Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+    textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    #output {
+      white-space: pre-wrap;
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #4A8CF0;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3C79D8;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Creative Content Generator</h2>
+  <p>Select what you want to generate:</p>
+
+  <select id="typeSelect">
+    <option value="story">Story</option>
+    <option value="art">Art Prompt</option>
+    <option value="music">Music Idea</option>
+  </select>
+
+  <textarea id="inputText" placeholder="Write your idea (optional)"></textarea>
+
+  <button id="generateButton">Generate</button>
+
+  <div id="output"></div>
+
+<script>
+document.getElementById("generateButton").addEventListener("click", function() {
+  const type = document.getElementById("typeSelect").value;
+  const text = document.getElementById("inputText").value;
+  const output = document.getElementById("output");
+
+  let prompt = "";
+
+  if (type === "story") {
+    prompt = "Write a creative short story about: " + text;
+  } else if (type === "art") {
+    prompt = "Create a detailed AI art prompt describing: " + text;
+  } else if (type === "music") {
+    prompt = "Describe a unique music concept, melody, or theme inspired by: " + text;
+  }
+
+  output.textContent = "✨ Example Output:\n" + prompt;
+});
+</script>
+
+</body>
+</html>
